@@ -120,3 +120,10 @@
     height: 60px;
     transition: height 0.3s ease;
 }
+
+/* Footer badge size */
+.footer .logo-img {
+    height: 72px;
+    width: 72px;
+    margin-bottom: 15px;
+}
