@@ -620,3 +620,9 @@ ul {
         padding: 1.5rem;
     }
 }
+/* Footer badge size */
+.footer .logo-img {
+    height: 72px;
+    width: 72px;
+    margin-bottom: 15px;
+}
