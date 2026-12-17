@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - Mansha Global School, Roorkee</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admissions Page Styles */
+        .admissions-hero {
+            background: linear-gradient(135deg, #4a45b1 0%, #6c63ff 100%);
+            color: var(--white);
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .admissions-container {
+            padding: 80px 0;
+        }
+
+        .admission-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .step-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-card .icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .info-section {
+            background: var(--light-gray);
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-card h3 i {
+            font-size: 1.5rem;
+        }
+
+        .info-card ul {
+            padding-left: 1.5rem;
+        }
+
+        .info-card li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .info-card li:before {
+            content: '•';
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .admission-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-actions {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .btn-submit:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-section {
+            margin: 60px 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--white);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: #f9f9f9;
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+        }
+
+        .faq-question.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            background: var(--light-gray);
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 1000px;
+        }
+
+        .testimonial-section {
+            background: var(--light-gray);
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .testimonial-text:before {
+            content: '"';
+            font-family: Georgia, serif;
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+            position: absolute;
+            left: -1rem;
+            top: -1.5rem;
+            line-height: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin: 0;
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+        }
+
+        .author-info p {
+            margin: 0.2rem 0 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .admissions-hero h1 {
+                font-size: 2rem;
+            }
+
+            .admission-form {
+                padding: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Mansha Global School</h1>
+                <p>Roorkee | Uttarakhand Board | Girls and Boys</p>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="curriculum.html">Curriculum</a></li>
+                    <li><a href="admissions.html" class="active">Admissions</a></li>
+                    <li><a href="contact.html" class="cta-button">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="admissions-hero">
+        <div class="container">
+            <h1>Admissions 2027-28</h1>
+            <p>Join Our AI & English Grammar School</p>
+            <div style="margin-top: 2rem;">
+                <a href="#apply-now" class="btn btn-primary" style="margin: 0 0.5rem;">Apply Now</a>
+                <a href="#virtual-tour" class="btn btn-secondary" style="margin: 0 0.5rem;">Book a Campus Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Content -->
+    <section class="admissions-container">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
+                <h2>Why Choose Mansha Global School for Your Child?</h2>
+                <p>Separate classes for girls and for boys</p>
+            </div>
+
+            <div class="admission-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>AI-First Education</h3>
+                    <p>From age 3, students will learn coding, build AI tools, and develop future-ready skills that most
+                        learners don’t encounter until college.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Global Opportunities</h3>
+                    <p>With an IELTS band score of 8+ by Class 8 and fluency in a foreign language, students are well
+                        prepared for global universities and international careers.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3>Earn While Learning</h3>
+                    <p>Our students earn between ₹10,000 and ₹2 lakh+ per month through their AI projects, even before
+                        finishing middle school.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="container">
+                    <h2 class="section-title">Admission Process</h2>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <h3><i class="fas fa-calendar-check"></i> Important Dates</h3>
+                            <ul>
+                                <li>Admissions Open: January 15, 2026</li>
+                                <li>Early Application Deadline: March 31, 2026</li>
+                                <li>Regular Application Deadline: May 31, 2026</li>
+                                <li>Entrance Assessments: Rolling</li>
+                                <li>Interviews: Within 1 week of assessment</li>
+                                <li>Results: Within 48 hours of interview</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><i class="fas fa-file-alt"></i> Required Documents</h3>
+                            <ul>
+                                <li>Birth Certificate (original + 2 copies)</li>
+                                <li>Aadhaar Card (copy)</li>
+                                <li>Previous 2 years' report cards</li>
+                                <li>Transfer Certificate (if applicable)</li>
+                                <li>Passport size photographs (4 nos.)</li>
+                                <li>Address proof (Aadhaar Card/Voter ID)</li>
+                                <li>Medical Certificate (format provided)</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><i class="fas fa-money-bill-wave"></i> Fee Structure</h3>
+                            <ul>
+                                <li>Registration Fee (one-time, non-refundable): ₹5,000</li>
+                                <li>Admission Fee (one-time): ₹25,000</li>
+                                <li>Annual Tuition Fee: ₹1,50,000</li>
+                                <li>Technology & Lab Fee: ₹25,000/year</li>
+                                <li>Development Fee: ₹15,000/year</li>
+                                <li>Security Deposit (refundable): ₹20,000</li>
+                                <li><strong>Scholarships available based on merit</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="apply-now" class="admission-form">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">Application Form</h2>
+                <form id="admissionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName">Student's Full Name*</label>
+                            <input type="text" id="studentName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth*</label>
+                            <input type="date" id="dob" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="grade">Grade Applying For*</label>
+                            <select id="grade" class="form-control" required>
+                                <option value="">Select Grade</option>
+                                <option value="pre-nursery">Pre-Nursery</option>
+                                <option value="nursery">Nursery</option>
+                                <option value="lkg">LKG</option>
+                                <option value="ukg">UKG</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="currentSchool">Current School (if any)</label>
+                            <input type="text" id="currentSchool" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Residential Address*</label>
+                        <textarea id="address" class="form-control" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City*</label>
+                            <input type="text" id="city" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode*</label>
+                            <input type="text" id="pincode" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: 2rem 0 1rem; color: var(--primary-color);">Parent/Guardian Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherName">Father's Name*</label>
+                            <input type="text" id="fatherName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherOccupation">Occupation</label>
+                            <input type="text" id="fatherOccupation" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="motherName">Mother's Name*</label>
+                            <input type="text" id="motherName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherOccupation">Occupation</label>
+                            <input type="text" id="motherOccupation" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address*</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Mobile Number*</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hearAbout">How did you hear about us?*</label>
+                        <select id="hearAbout" class="form-control" required>
+                            <option value="">Select an option</option>
+                            <option value="social">Social Media (Facebook/Instagram)</option>
+                            <option value="friend">Friend/Family Referral</option>
+                            <option value="newspaper">Newspaper/Magazine</option>
+                            <option value="search">Online Search</option>
+                            <option value="event">School Event/Open House</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Any Additional Information</label>
+                        <textarea id="message" class="form-control"></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <div style="display: flex; align-items: flex-start;">
+                            <input type="checkbox" id="terms" style="margin-right: 10px; margin-top: 5px;" required>
+                            <label for="terms" style="font-size: 0.9rem;">
+                                I certify that the information provided is accurate to the best of my knowledge. I
+                                understand that submission of this form does not guarantee admission and is subject to
+                                the school's admission criteria and availability of seats.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="faq-section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is the student-teacher ratio at Mansha Global School?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We maintain an excellent student-teacher ratio of 10:1, with a maximum of 25 students per
+                            class. This ensures personalized attention and a better learning experience for each
+                            student.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What are the school timings?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our regular school timings are Monday to Friday from 7:50 AM to 3:50 PM. On Saturdays, we
+                            have Innovation Day from 8:00 AM to 1:00 PM, which includes hackathons, startup mentoring,
+                            and special workshops.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you provide transportation?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we provide safe and reliable transportation services with GPS-enabled buses and trained
+                            attendants. Routes cover all major areas of Roorkee and nearby localities.
+                            Transportation fees vary based on distance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is the admission process?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our admission process includes:</p>
+                        <ol>
+                            <li>Submission of the online application form</li>
+                            <li>Entrance assessment (age-appropriate)</li>
+                            <li>Interaction with the student and parents</li>
+                            <li>Review of previous academic records</li>
+                            <li>Admission decision within 48 hours of the interaction</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Do you offer scholarships?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer merit-based scholarships for exceptional students. Scholarships can cover up to
+                            100% of tuition fees based on the entrance test performance and interview. We also have
+                            need-based financial aid for deserving students from underprivileged backgrounds.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What foreign languages are offered?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer three foreign language options: French, German, and Arabic. Students can choose one
+                            language to specialize in, with daily classes and opportunities to earn international
+                            certifications like DELF (French), Goethe-Zertifikat (German), or equivalent for Arabic.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How is the school handling COVID-19 safety?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We follow all government health guidelines, including regular sanitization, mandatory
+                            temperature checks, and social distancing measures in classrooms. Our hybrid learning model
+                            ensures continuity of education during any disruptions. All staff are fully vaccinated, and
+                            we strongly encourage vaccination for all eligible students.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Limited Seats Available for 2027-28</h2>
+            <p>Separate classes for girls and boys. Secure your child's future today.</p>
+            <a href="#apply-now" class="btn btn-primary">Apply Now</a>
+            <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section brand">
+                    <svg class="logo-img" viewBox="0 0 100 100" role="img" aria-label="Mansha Global School"><circle cx="50" cy="50" r="48" fill="#0f6b6f"/><text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">MGS</text></svg>
+                    <p>AI & English Grammar School. Shaping the leaders of tomorrow with technology
+                        and excellence.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-phone"></i> +91 63966 00752</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Roorkee, Uttarakhand, India</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Our Mission</a></li>
+                        <li><a href="curriculum.html">Academic Program</a></li>
+                        <li><a href="admissions.html">Admission Policy</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mansha Global School, Roorkee. All Rights Reserved. <span style="margin-left: 20px;">Designed
+                        with excellence.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // FAQ Toggle
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    const answer = this.nextElementSibling;
+                    answer.classList.toggle('active');
+
+                    // Close other open FAQs
+                    faqQuestions.forEach(item => {
+                        if (item !== question) {
+                            item.classList.remove('active');
+                            item.nextElementSibling.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            // Form submission
+            const admissionForm = document.getElementById('admissionForm');
+            if (admissionForm) {
+                admissionForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    // Here you would typically send the form data to a server
+                    window.mgsSendToWhatsApp(this, 'Admission application');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

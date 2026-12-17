@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mansha Global School, Roorkee - AI & English Grammar School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="logo.css">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="gallery.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo-container">
+                <svg class="logo-img" viewBox="0 0 100 100" role="img" aria-label="Mansha Global School"><circle cx="50" cy="50" r="48" fill="#0f6b6f"/><text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">MGS</text></svg>
+                <div class="school-name">
+                    <h1>Mansha Global School</h1>
+                    <p>Uttarakhand Board | Pre-Nursery to Class 8 | Girls and Boys</p>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="curriculum.html">Curriculum</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="contact.html" class="cta-button">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">India's Premium School for Girls and Boys</span>
+                <h1>Empowering the Next Generation of <span>AI Leaders</span></h1>
+                <p>Join a school dedicated to mastering AI, prompt engineering, and digital entrepreneurship
+                    from a young age.</p>
+                <div class="cta-buttons">
+                    <a href="admissions.html" class="btn btn-primary">Apply for 2027-28 <i class="fas fa-arrow-right"
+                            style="margin-left: 10px;"></i></a>
+                    <a href="#virtual-tour" class="btn btn-secondary">Watch Virtual Tour</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour Section -->
+    <section class="virtual-tour" id="virtual-tour">
+        <div class="container">
+            <div class="section-title">
+                <h2>Virtual Tour</h2>
+                <p>Take a virtual tour of our state-of-the-art campus facilities</p>
+            </div>
+            <div class="video-container">
+                <iframe width="100%" height="500" src="tour-small.mp4"
+                    title="School Virtual Tour" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery-section reveal" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Life at Mansha Global School</h2>
+                <p>Explore our state-of-the-art facilities and vibrant student life.</p>
+            </div>
+
+            <div class="gallery-filter reveal" style="transition-delay: 0.1s;">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="campus">Campus</button>
+                <button class="filter-btn" data-filter="classroom">Classrooms</button>
+                <button class="filter-btn" data-filter="activities">Activities</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Campus Images -->
+                <div class="gallery-item reveal" data-category="campus" style="transition-delay: 0.2s;">
+                    <img src="Gemini_Generated_Image_qtcicaqtcicaqtci.png" alt="School Building" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-category="campus" style="transition-delay: 0.3s;">
+                    <img src="Gemini_Generated_Image_r5fwv7r5fwv7r5fw.png" alt="School Playground" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classroom Images -->
+                <div class="gallery-item reveal" data-category="classroom" style="transition-delay: 0.4s;">
+                    <img src="Gemini_Generated_Image_iftjh3iftjh3iftj.png" alt="Modern Classroom" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-category="classroom" style="transition-delay: 0.5s;">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        alt="Computer Lab" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activities -->
+                <div class="gallery-item reveal" data-category="activities" style="transition-delay: 0.6s;">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        alt="Science Fair" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-category="activities" style="transition-delay: 0.7s;">
+                    <img src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80"
+                        alt="Art Class" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events -->
+                <div class="gallery-item reveal" data-category="events" style="transition-delay: 0.8s;">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        alt="Annual Day" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item reveal" data-category="events" style="transition-delay: 0.9s;">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+                        alt="Sports Day" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Modal -->
+        <div id="imageModal" class="modal">
+            <span class="close">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Why Choose Mansha Global School?</h2>
+                <p>We provide a future-ready ecosystem where technology meets personalized learning.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal" style="transition-delay: 0.1s;">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI-First Mastery</h3>
+                    <p>Beyond basic literacy: Students master prompt engineering, AI ethics, and digital creation from
+                        Pre-Nursery to Class 8.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.2s;">
+                    <i class="fas fa-language"></i>
+                    <h3>Global English</h3>
+                    <p>Achieve near-native fluency and exceptional articulation, targeting IELTS 8+ proficiency by Class
+                        8.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 0.3s;">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Uttarakhand Board Curriculum</h3>
+                    <p>The state board curriculum combined with rigorous analytical thinking and
+                        tech-forward learning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section reveal">
+        <div class="container">
+            <h2>Empowering Every Child to Lead the Digital Age.</h2>
+            <p>An AI-first education with separate classes for girls and for boys, ensuring every child receives the personalized
+                attention they deserve to bridge the tech gap.</p>
+            <div class="cta-buttons reveal" style="transition-delay: 0.2s;">
+                <div class="btn-wrapper">
+                    <a href="contact.html" class="btn btn-primary"
+                        style="background: white; color: var(--primary-color);">Book Assessment <i
+                            class="fas fa-calendar-check" style="margin-left:8px;"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section brand">
+                    <svg class="logo-img" viewBox="0 0 100 100" role="img" aria-label="Mansha Global School"><circle cx="50" cy="50" r="48" fill="#0f6b6f"/><text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#fff">MGS</text></svg>
+                    <p>AI & English Grammar School. Shaping the leaders of tomorrow with technology
+                        and excellence.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-phone"></i> +91 63966 00752</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Roorkee, Uttarakhand, India</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Our Mission</a></li>
+                        <li><a href="curriculum.html">Academic Program</a></li>
+                        <li><a href="admissions.html">Admission Policy</a></li>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mansha Global School, Roorkee. All Rights Reserved. <span style="margin-left: 20px;">Designed
+                        with excellence.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Button -->
+    <a href="https://wa.me/916396600752" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+</body>
+
+</html>
