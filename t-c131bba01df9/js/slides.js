@@ -125,7 +125,7 @@
     }
     function flat() {
       var b = H('<button type="button" class="btn primary" style="position:absolute;left:50%;top:45%;transform:translateX(-50%);pointer-events:auto">Meet your guide</button>');
-      el.style.background = 'linear-gradient(#eef3f8,#dfe6ee)'; el.appendChild(b);
+      el.appendChild(b);
       b.addEventListener('click', function () { b.remove(); begin(); });
       ctx.hint('Select Meet your guide.');
     }
