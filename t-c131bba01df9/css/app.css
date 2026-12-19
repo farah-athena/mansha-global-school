@@ -412,3 +412,4 @@ input[type=range].tap-here{border-radius:999px}
 #tap-cue.side svg{transform:rotate(-90deg)}
 @keyframes cueBobS{0%,100%{margin-left:0}50%{margin-left:6px}}
 #cyc{display:block;width:100%;height:370px}
+.menu ol{gap:5px}.menu li button{padding:8px 12px}.menu-head{margin-bottom:10px}.menu-note{margin-top:10px}
