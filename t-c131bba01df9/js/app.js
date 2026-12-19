@@ -63,7 +63,7 @@
     return best;
   }
   function clearCue() { if (cueTarget) cueTarget.classList.remove('tap-here'); cueTarget = null; if (cueEl) cueEl.hidden = true; }
-  function onCueTap(e) { var t = e.currentTarget; t.removeEventListener('click', onCueTap); t.removeEventListener('input', onCueTap); if (t._hn === hint.n) cueTapped.push(t); if (t === cueTarget) clearCue(); setTimeout(autoCue, 250); }
+  function onCueTap(e) { var t = e.currentTarget; t.removeEventListener('click', onCueTap); t.removeEventListener('input', onCueTap); if (t._hn === hint.n && (!t.dataset.cue || t.tagName === 'BUTTON')) cueTapped.push(t); if (t === cueTarget) clearCue(); setTimeout(autoCue, 250); }
   function autoCue() {
     if (voLocked) { clearCue(); return; }
     var t = findTarget(hintWant);
