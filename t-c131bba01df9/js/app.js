@@ -81,7 +81,7 @@
     var st = $('stage').getBoundingClientRect(), r = cueTarget.getBoundingClientRect(), k = window.STAGE_SCALE || 1;
     var x = (r.left + r.width / 2 - st.left) / k, top = (r.top - st.top) / k, pos = cueTarget.dataset.cuePos, rgt = (r.right - st.left) / k;
     var side = pos === 'side' && rgt + 190 <= 1275, below = !side && (pos === 'below' || top < 120 || cueTarget.type === 'range');
-    cueEl.querySelector('span').textContent = cueTarget.dataset.cueLabel || (cueTarget === $('b-next') ? 'Click Next' : cueTarget.type === 'range' ? 'Drag the dot' : 'Click here');
+    cueEl.querySelector('span').textContent = cueTarget.dataset.cueLabel || (cueTarget === $('b-next') ? 'Click ' + ($('b-next').textContent.replace(/[^A-Za-z ]/g,'').trim() || 'Next') : cueTarget.type === 'range' ? 'Drag the dot' : 'Click here');
     cueEl.classList.toggle('below', below); cueEl.classList.toggle('side', side);
     cueEl.style.left = (side ? rgt : Math.max(70, Math.min(1210, x))) + 'px';
     cueEl.style.top = (side ? (r.top + r.height / 2 - st.top) / k : below ? (r.bottom - st.top) / k : top) + 'px';
@@ -261,7 +261,7 @@
   function next() {
     var S = window.SLIDES, s = S[st.i];
     if (!st.done[s.id]) { toast('Almost there: ' + ($('hint').textContent || 'finish this screen first.')); return; }
-    if (st.i === S.length - 1) { try { SCORM.finish(); } catch (e) {} toast('Module complete. Your progress is saved.'); return; }
+    if (st.i === S.length - 1) { try { SCORM.finish(); } catch (e) {} toast('Module complete. Your progress is saved.'); clearCue(); hint('Module complete. You can close this window.'); return; }
     go(st.i + 1);
   }
 
