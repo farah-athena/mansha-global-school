@@ -77,7 +77,7 @@
   }
   function placeCue() {
     if (!cueEl) { cueEl = document.createElement('div'); cueEl.id = 'tap-cue'; cueEl.setAttribute('aria-hidden', 'true'); cueEl.hidden = true; cueEl.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74a4.5 4.5 0 0 0 5.5 4.38l.5-.12V18a4 4 0 0 1-4 4h-3.6a4 4 0 0 1-3.2-1.6L5 15.9l1.2-1.2a1.6 1.6 0 0 1 2.2 0L9 15.3z"/></svg><span></span>'; $('stage').appendChild(cueEl); }
-    if (!cueTarget || voLocked || !cueVisible(cueTarget) || ($('menu') && !$('menu').hidden)) { cueEl.hidden = true; return; }
+    if (!cueTarget || voLocked || !cueVisible(cueTarget) || ($('menu') && !$('menu').hidden) || ($('resume') && !$('resume').hidden)) { cueEl.hidden = true; return; }
     var st = $('stage').getBoundingClientRect(), r = cueTarget.getBoundingClientRect(), k = window.STAGE_SCALE || 1;
     var x = (r.left + r.width / 2 - st.left) / k, top = (r.top - st.top) / k, pos = cueTarget.dataset.cuePos, rgt = (r.right - st.left) / k;
     var side = pos === 'side' && rgt + 190 <= 1275, below = !side && (pos === 'below' || top < 120 || cueTarget.type === 'range');

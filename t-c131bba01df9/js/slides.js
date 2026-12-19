@@ -67,7 +67,7 @@
         w.api = m.mount(host, { mode: 'entry', glb: GLB, onWake: function () { if (w.onWake) w.onWake(); } });
         return w.api;
       });
-      w.ready.catch(function () { host.remove(); });
+      w.ready.catch(function () { host.classList.add('flat'); });
     }
     return world.ready;
   }
@@ -365,7 +365,7 @@
       '<path d="M300 300 C140 300 90 220 90 160 C90 90 180 40 300 40" fill="none" stroke="' + COL.hot + '" stroke-width="5"/>' +
       '<path d="M300 40 C420 40 510 90 510 160 C510 230 450 300 300 300" fill="none" stroke="' + COL.cold + '" stroke-width="5"/>' +
       pos.map(function (p, i) { var on = i === cur; return '<g class="' + (on ? 'hl' : '') + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 30 : 22) + '" fill="' + (on ? '#16a34a' : '#ffffff') + '" stroke="#1d4ed8" stroke-width="3"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-weight="800" font-size="18" fill="' + (on ? '#ffffff' : '#0f172a') + '">' + (i + 1) + '</text><text x="' + p[0] + '" y="' + (p[1] + (i === 2 ? -40 : 52)) + '" text-anchor="middle" font-size="14" fill="#0f172a">' + names[i] + '</text></g>'; }).join('') +
-      '<text x="20" y="30" fill="' + COL.hot + '" font-size="13" font-weight="700">High-pressure side</text><text x="440" y="340" fill="' + COL.cold + '" font-size="13" font-weight="700">Low-pressure side</text></svg>';
+      '<text x="20" y="30" fill="' + COL.hot + '" font-size="13" font-weight="700">High-pressure side</text><text x="460" y="30" fill="' + COL.cold + '" font-size="13" font-weight="700">Low-pressure side</text></svg>';
   }
   SLIDES.push({ id: 'loop3d', title: 'Walk the loop in 3D', full: true, render: function (ctx) {
     var ST = [
