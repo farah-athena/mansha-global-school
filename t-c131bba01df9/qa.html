@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script></head>
+<body><pre id="o">running…</pre><script type="module">
+const o=document.getElementById('o'),L=[];function p(s){L.push(s);o.textContent=L.join('\n');}
+const c=document.createElement('canvas');p('webgl2: '+!!c.getContext('webgl2'));p('webgl: '+!!document.createElement('canvas').getContext('webgl'));
+try{const m=await import('./js/split3d.js');p('split3d import ok; webglOK='+m.webglOK());}catch(e){p('split3d import FAILED: '+e.message);}
+p('UA: '+navigator.userAgent);
+</script></body></html>
