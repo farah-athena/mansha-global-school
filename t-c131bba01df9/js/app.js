@@ -35,7 +35,7 @@
     hintWant = msg || '';
     // while Carlos is talking, the one instruction is to listen; the task's own instruction shows when he finishes
     var changed = msg !== hintShown; hintShown = msg;
-    if (changed) cueTapped = [];
+    if (changed) { cueTapped = []; hint.n = (hint.n || 0) + 1; }
     showHint(voLocked && !/^(Listen|Watch|Select (Next|Finish)|Moving)/.test(hintWant) ? 'Listen to Carlos.' : hintWant);
     clearCue(); setTimeout(autoCue, 350);
   }
@@ -63,14 +63,14 @@
     return best;
   }
   function clearCue() { if (cueTarget) cueTarget.classList.remove('tap-here'); cueTarget = null; if (cueEl) cueEl.hidden = true; }
-  function onCueTap(e) { var t = e.currentTarget; t.removeEventListener('click', onCueTap); t.removeEventListener('input', onCueTap); cueTapped.push(t); if (t === cueTarget) clearCue(); setTimeout(autoCue, 250); }
+  function onCueTap(e) { var t = e.currentTarget; t.removeEventListener('click', onCueTap); t.removeEventListener('input', onCueTap); if (t._hn === hint.n) cueTapped.push(t); if (t === cueTarget) clearCue(); setTimeout(autoCue, 250); }
   function autoCue() {
     if (voLocked) { clearCue(); return; }
     var t = findTarget(hintWant);
     if (t !== cueTarget) {
       clearCue();
       if (!t) return;
-      cueTarget = t; t.classList.add('tap-here');
+      cueTarget = t; t._hn = hint.n; t.classList.add('tap-here');
       t.addEventListener(t.type === 'range' ? 'input' : 'click', onCueTap);
     }
     placeCue();
@@ -79,11 +79,12 @@
     if (!cueEl) { cueEl = document.createElement('div'); cueEl.id = 'tap-cue'; cueEl.setAttribute('aria-hidden', 'true'); cueEl.hidden = true; cueEl.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74a4.5 4.5 0 0 0 5.5 4.38l.5-.12V18a4 4 0 0 1-4 4h-3.6a4 4 0 0 1-3.2-1.6L5 15.9l1.2-1.2a1.6 1.6 0 0 1 2.2 0L9 15.3z"/></svg><span></span>'; $('stage').appendChild(cueEl); }
     if (!cueTarget || voLocked || !cueVisible(cueTarget)) { cueEl.hidden = true; return; }
     var st = $('stage').getBoundingClientRect(), r = cueTarget.getBoundingClientRect(), k = window.STAGE_SCALE || 1;
-    var x = (r.left + r.width / 2 - st.left) / k, top = (r.top - st.top) / k, below = top < 120 || cueTarget.type === 'range';
+    var x = (r.left + r.width / 2 - st.left) / k, top = (r.top - st.top) / k, pos = cueTarget.dataset.cuePos, rgt = (r.right - st.left) / k;
+    var side = pos === 'side' && rgt + 190 <= 1275, below = !side && (pos === 'below' || top < 120 || cueTarget.type === 'range');
     cueEl.querySelector('span').textContent = cueTarget.dataset.cueLabel || (cueTarget === $('b-next') ? 'Click Next' : cueTarget.type === 'range' ? 'Drag the dot' : 'Click here');
-    cueEl.classList.toggle('below', below);
-    cueEl.style.left = Math.max(70, Math.min(1210, x)) + 'px';
-    cueEl.style.top = (below ? (r.bottom - st.top) / k : top) + 'px';
+    cueEl.classList.toggle('below', below); cueEl.classList.toggle('side', side);
+    cueEl.style.left = (side ? rgt : Math.max(70, Math.min(1210, x))) + 'px';
+    cueEl.style.top = (side ? (r.top + r.height / 2 - st.top) / k : below ? (r.bottom - st.top) / k : top) + 'px';
     cueEl.hidden = false;
   }
   setInterval(function () { if (cueTarget) placeCue(); else if (!voLocked && hintWant) autoCue(); }, 450);

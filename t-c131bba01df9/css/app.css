@@ -391,3 +391,23 @@ input[type=range].tap-here{border-radius:999px}
 /* the AC hotspot shows only its pulsing dot; the blue cue chip carries the words */
 .ac-hot .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ac-hot{padding:8px!important;gap:0!important}
+/* QA fixes 19 Dec: nothing under the caption, cues beside groups, no overflow */
+.welcome .panel{bottom:92px}
+.check .ansflat{bottom:84px}
+.walk .fallback2d{background:transparent}
+.walk .fallback2d svg{position:absolute;left:40px;top:104px;width:820px;height:400px}
+.qbox .opts.two-col{grid-template-columns:1fr 1fr;display:grid;gap:10px}
+.qbox .opts.two-col .opt{min-height:64px}
+.qbox .qfig svg,.qbox svg.qfig{max-height:96px}
+.qfoot{display:flex;align-items:center;gap:14px;margin-top:12px}
+.qfoot .fb{flex:1;margin:0}
+.qfoot .fb:not(.show){display:none}
+.clues.compact .clue>span[aria-hidden]{display:none}
+.clues.compact .clue{padding:10px 12px}
+#dec .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.after{margin-top:14px;display:grid;gap:12px}
+.after[hidden]{display:none}
+#tap-cue.side{transform:translate(18px,-50%);animation-name:cueBobS}
+#tap-cue.side::after{left:-5px;top:50%;bottom:auto;transform:translateY(-50%) rotate(45deg)}
+#tap-cue.side svg{transform:rotate(-90deg)}
+@keyframes cueBobS{0%,100%{margin-left:0}50%{margin-left:6px}}

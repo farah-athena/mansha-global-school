@@ -235,7 +235,7 @@
     qa(el, '[role=radio]').forEach(function (b) { b.addEventListener('click', function () { answer(+b.dataset.i); }); });
     function flat() {
       var ca0 = q(el, '.cue-anchor'); if (ca0) ca0.remove();
-      var box = H('<div class="glass ansflat rise">' + A.map(function (t, i) { return '<button type="button" class="opt" data-i="' + i + '"><span class="l">' + 'ABC'[i] + '</span><span>' + t + '</span></button>'; }).join('') + '</div>');
+      var box = H('<div class="glass ansflat rise" data-cue="answer" data-cue-label="Tap an answer" data-cue-pos="side">' + A.map(function (t, i) { return '<button type="button" class="opt" data-i="' + i + '"><span class="l">' + 'ABC'[i] + '</span><span>' + t + '</span></button>'; }).join('') + '</div>');
       el.appendChild(box);
       qa(box, '.opt').forEach(function (b) { b.addEventListener('click', function () { qa(box, '.opt').forEach(function (x) { x.disabled = true; if (+x.dataset.i === 1) x.classList.add('right'); }); if (+b.dataset.i !== 1) b.classList.add('wrong'); answer(+b.dataset.i); }); });
     }
@@ -272,9 +272,9 @@
       ctrl.innerHTML = '<label for="coil">Refrigerant temperature in the ' + (part ? 'outdoor' : 'indoor') + ' coil</label>' +
         '<input type="range" id="coil" min="20" max="140" step="1" value="' + coil + '" aria-valuetext="' + coil + ' degrees">' +
         '<div class="readout"><div><span>' + (part ? 'Outdoor air' : 'Room air') + '</span><b>' + p.air + '°F</b></div><div><span>Coil refrigerant</span><b id="cv">' + coil + '°F</b></div></div>' +
-        '<p id="flowtxt" class="note"></p><button type="button" class="btn primary" id="chk">Check</button><div class="fb" id="fb3" role="status"></div>';
+        '<p id="flowtxt" class="note"></p><button type="button" class="btn primary" id="chk" data-cue-pos="side">Check</button><div class="fb" id="fb3" role="status"></div>';
       var r = q(ctrl, '#coil');
-      r.addEventListener('input', function () { coil = +r.value; q(ctrl, '#cv').textContent = coil + '°F'; r.setAttribute('aria-valuetext', coil + ' degrees'); flowTxt(); });
+      r.addEventListener('input', function () { coil = +r.value; q(ctrl, '#cv').textContent = coil + '°F'; r.setAttribute('aria-valuetext', coil + ' degrees'); flowTxt(); var f3 = q(ctrl, '#fb3'); if (f3 && /\bno\b/.test(f3.className)) f3.className = 'fb'; });
       q(ctrl, '#chk').addEventListener('click', check);
       flowTxt();
       ctx.hint(part ? 'Set the outdoor coil so its heat can leave, then select Check.' : 'Drag the slider so the coil pulls heat out of the room, then select Check.');
@@ -294,9 +294,9 @@
       ctrl.innerHTML = '<p><b id="goal"></b></p><label for="psi">Pressure on the refrigerant</label>' +
         '<input type="range" id="psi" min="50" max="470" step="1" value="' + psi + '">' +
         '<div class="readout"><div><span>Pressure</span><b id="pv"></b></div><div><span>Boiling point here</span><b id="bv"></b></div></div>' +
-        '<p id="ptxt" class="note"></p><button type="button" class="btn primary" id="chk">Check</button><div class="fb" id="fb3" role="status"></div>' +
+        '<p id="ptxt" class="note"></p><button type="button" class="btn primary" id="chk" data-cue-pos="side">Check</button><div class="fb" id="fb3" role="status"></div>' +
         '<p class="note">Values are approximate for R-410A. In the field, read a current pressure–temperature chart.</p>';
-      var r = q(ctrl, '#psi'); r.addEventListener('input', function () { psi = +r.value; pTxt(); }); pTxt();
+      var r = q(ctrl, '#psi'); r.addEventListener('input', function () { psi = +r.value; pTxt(); var f3 = q(ctrl, '#fb3'); if (f3 && /\bno\b/.test(f3.className)) f3.className = 'fb'; }); pTxt();
       q(ctrl, '#chk').addEventListener('click', function () {
         var t = satT(psi), fb = q(ctrl, '#fb3'), ok = goalC === 0 ? t >= 30 && t <= 50 : t >= 105 && t <= 125;
         fb.className = 'fb show ' + (ok ? 'ok' : 'no');
@@ -360,7 +360,7 @@
   /* ============ 4. Walk the loop: shared 3D model, VR, 2D fallback ============ */
   function loop2D(cur) {
     var pos = [[300, 300], [90, 160], [300, 40], [510, 160]], names = ['Compressor', 'Condenser coil', 'Expansion valve', 'Evaporator coil'];
-    return '<svg viewBox="0 0 600 360" role="img" aria-label="Refrigeration loop diagram. The current stop is highlighted.">' +
+    return '<svg viewBox="0 -30 600 400" role="img" aria-label="Refrigeration loop diagram. The current stop is highlighted.">' +
       '<path d="M300 300 C140 300 90 220 90 160 C90 90 180 40 300 40 C420 40 510 90 510 160 C510 230 450 300 300 300" fill="none" stroke="#cbd5e1" stroke-width="10"/>' +
       '<path d="M300 300 C140 300 90 220 90 160 C90 90 180 40 300 40" fill="none" stroke="' + COL.hot + '" stroke-width="5"/>' +
       '<path d="M300 40 C420 40 510 90 510 160 C510 230 450 300 300 300" fill="none" stroke="' + COL.cold + '" stroke-width="5"/>' +
@@ -435,7 +435,7 @@
 
     function fallback() {
       host.innerHTML = '<div class="fallback2d">' + loop2D(-1) + '</div>';
-      looked = false; startStops();
+      looked = false; ctx.say('s4', null, { to: 9.0 }).then(function () { if (ctx.is()) startStops(); });
     }
     load3D().then(function (m) {
       if (!ctx.is()) return;
@@ -572,14 +572,16 @@
       if (!ctx.is()) return;
       mode = 'hunt'; q(el, '#k6').textContent = 'Fault hunt'; q(el, '#h6').textContent = 'Find the part'; q(el, '#p6').textContent = fault.t;
       qa(el, '[data-h]').forEach(function (b) { b.disabled = false; b.classList.remove('locked'); });
-      var hl = q(el, '#hslist'); hl.dataset.cue = 'which part'; hl.dataset.cueLabel = 'Tap a part'; ctx.hint('Which part is it? Select it on the unit or in the list.');
+      var hl = q(el, '#hslist'); hl.dataset.cue = 'which part'; hl.dataset.cueLabel = 'Tap a part'; hl.dataset.cuePos = 'below'; ctx.hint('Which part is it? Select it on the unit or in the list.');
     }
     qa(el, '#hslist .opt').forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.h); }); });
     // model-viewer, with a drawn poster if it can't load
     box.innerHTML = '<div style="display:grid;place-items:center;height:100%" class="note">Loading the 3D unit…</div>';
     var timer = setTimeout(function () { if (ctx.is() && !customElements.get('model-viewer')) usePoster('The 3D unit didn’t load here, so you’re seeing a drawing. The labels work the same way.'); }, 9000);
     ctx.onLeave(function () { clearTimeout(timer); });
-    import(url('vendor/model-viewer.min.js')).then(function () { return customElements.whenDefined('model-viewer'); }).then(function () {
+    var cv = document.createElement('canvas'), hasGL = false; try { hasGL = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
+    if (!hasGL) { clearTimeout(timer); usePoster('This device can’t show the 3D unit, so you’re seeing a drawing. The labels work the same way.'); }
+    else import(url('vendor/model-viewer.min.js')).then(function () { return customElements.whenDefined('model-viewer'); }).then(function () {
       if (!ctx.is() || posterOn) return; clearTimeout(timer);
       box.innerHTML = mvHTML; var mv = q(box, '#mv'); wireHotspots(); mark();
       mv.addEventListener('error', function () { usePoster('The 3D unit didn’t load here, so you’re seeing a drawing. The labels work the same way.'); });
@@ -635,7 +637,7 @@
       { q: 'What’s the most likely cause?', o: [['A clogged indoor filter is choking the airflow.', 0, 'A dirty filter cuts indoor airflow, but the indoor fan is blowing fine. The clue is outside.'], ['The outdoor fan has stopped, so heat can’t leave.', 1, 'The compressor runs, but no air crosses the condenser. Heat can’t leave, so the air inside stays warm.'], ['The thermostat was switched to Heat by mistake.', 0, 'Clue 1 says it’s set to Cool, 72°F.'], ['The system has been overcharged with refrigerant.', 0, 'Nothing points to that, and you can’t judge charge by touch. Look at the fan.']], y: 's8_1y', n: 's8_1n' },
       { q: 'What’s your next step?', o: [['Spin the fan blades by hand to get them moving.', 0, 'Unsafe. Never reach into a unit that has power.'], ['Add refrigerant to bring the pressures back down.', 0, 'Refrigerant isn’t the problem, and only certified techs may handle it.'], ['Report it so a qualified tech isolates power first.', 1, 'A qualified tech isolates the power, then checks the fan motor and its capacitor.'], ['Set the thermostat lower so it runs a bit harder.', 0, 'It’s already running. A lower setpoint won’t move air across the condenser.']], y: 's8_2y', n: 's8_2n' }];
     var CL = [
-      ['Thermostat', 'Set to Cool, 72°F. The room is 81°F. The indoor fan is blowing.', '<svg viewBox="0 0 200 96"><rect x="60" y="8" width="80" height="80" rx="16" fill="#e9ecef"/><text x="100" y="52" text-anchor="middle" font-size="26" font-weight="800" fill="#f8fafc">81°</text><text x="100" y="72" text-anchor="middle" font-size="11" fill="#2c6e9e">COOL · SET 72</text></svg>'],
+      ['Thermostat', 'Set to Cool, 72°F. The room is 81°F. The indoor fan is blowing.', '<svg viewBox="0 0 200 96"><rect x="60" y="8" width="80" height="80" rx="16" fill="#e9ecef"/><text x="100" y="52" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">81°</text><text x="100" y="72" text-anchor="middle" font-size="11" fill="#2c6e9e">COOL · SET 72</text></svg>'],
       ['Indoor unit', 'Air from the vents feels warm, about the same as the room.', '<svg viewBox="0 0 200 96"><rect x="30" y="14" width="140" height="34" rx="10" fill="#f4f6f8"/><path d="M60 58q8 10 0 20M100 58q8 10 0 20M140 58q8 10 0 20" stroke="#f59e0b" stroke-width="4" fill="none"/></svg>'],
       ['Outdoor unit', 'The compressor is humming, but the outdoor fan isn’t spinning. The cabinet top feels very hot.', '<svg viewBox="0 0 200 96"><g class="hum"><rect x="40" y="10" width="120" height="80" rx="8" fill="#e9ecef"/><circle cx="90" cy="50" r="30" fill="#2b3a48"/><path d="M90 24v52M64 50h52" stroke="#9aa7b4" stroke-width="6" stroke-linecap="round"/></g><path d="M150 8q5-6 0-12M165 8q5-6 0-12" stroke="#e5484d" stroke-width="3" fill="none" transform="translate(0,14)"/></svg>']];
     var el = H('<div class="slide"><div><p class="kicker">Service call simulation</p><h2 class="h2">“It’s running, but it’s blowing warm air.”</h2>' +
@@ -651,15 +653,16 @@
     }); });
     function showD() {
       var d = D[di], box = q(el, '#dec'), opts = q(box, '.opts'), fb = q(el, '#fb8');
-      box.hidden = false; q(box, '#dq').textContent = d.q; fb.className = 'fb';
+      box.hidden = false; q(el, '.clues').classList.add('compact'); q(box, '#dq').textContent = d.q; fb.className = 'fb';
       opts.innerHTML = d.o.map(function (o, i) { return '<button type="button" class="opt" data-i="' + i + '"><span class="l">' + 'ABCD'[i] + '</span><span>' + o[0] + '</span></button>'; }).join('');
       qa(opts, '.opt').forEach(function (b) { b.addEventListener('click', function () {
         var o = d.o[+b.dataset.i]; qa(opts, '.opt').forEach(function (x) { x.classList.remove('wrong'); });
         if (o[1]) {
           b.classList.add('right'); qa(opts, '.opt').forEach(function (x) { x.disabled = true; }); fb.className = 'fb ok show'; fb.innerHTML = '<strong>Correct.</strong> ' + o[2];
-          ctx.say(d.y).then(function () {});
+          var last = di !== 0;
+          ctx.say(d.y).then(function () { if (last && ctx.is()) ctx.done(); });
           if (di === 0) { di = 1; setTimeout(function () { if (ctx.is()) { tl(3); showD(); } }, 2200); }
-          else { tl(4); setTimeout(function () { if (ctx.is()) { q(el, '#dec').hidden = true; q(el, '#rep').hidden = false; } }, 2200); ctx.done(); }
+          else { tl(4); setTimeout(function () { if (ctx.is()) { q(el, '#dec').hidden = true; q(el, '#rep').hidden = false; } }, 2200); }
         } else { b.classList.add('wrong'); fb.className = 'fb no show'; fb.innerHTML = '<strong>What would happen:</strong> ' + o[2]; ctx.say(d.n); }
       }); });
       ctx.hint(d.q + ' Choose one answer.');
@@ -686,15 +689,15 @@
     var el = H('<div class="slide"><div class="qbox card" id="qb"></div></div>'); ctx.el.appendChild(el);
     var box = q(el, '#qb'), idx = 0, right = 0, sel = -1;
     function intro() {
-      box.innerHTML = '<p class="kicker">6 questions · pass mark 80%</p><h2 class="h2" style="margin:6px 0 10px">Check what you’ve learned</h2><p class="lead">You can retake it as many times as you need.</p><button type="button" class="btn primary" id="go" style="margin-top:14px">Start</button>';
+      box.innerHTML = '<p class="kicker">6 questions · pass mark 80%</p><h2 class="h2" style="margin:6px 0 10px">Check what you’ve learned</h2><p class="lead">You can retake it as many times as you need.</p><button type="button" class="btn primary" id="go" data-cue-pos="side" style="margin-top:14px">Start</button>';
       q(box, '#go').addEventListener('click', function () { idx = 0; right = 0; show(); });
       ctx.hint('Select Start.');
     }
     function show() {
       var it = QZ[idx]; sel = -1;
       box.innerHTML = '<div class="qdots" aria-hidden="true">' + QZ.map(function (_, i) { return '<i class="' + (i <= idx ? 'on' : '') + '"></i>'; }).join('') + '</div><p class="kicker" style="margin-top:8px">Question ' + (idx + 1) + ' of ' + QZ.length + '</p><h3 id="qq" style="font-size:22px;margin:6px 0 4px">' + it.q + '</h3>' + (it.fig ? FIG[it.fig] : '') +
-        '<div class="opts" data-cue="choose an answer" data-cue-label="Tap an answer" role="radiogroup" aria-labelledby="qq" style="margin-top:10px">' + it.o.map(function (o, i) { return '<button type="button" class="opt" role="radio" aria-checked="false" data-i="' + i + '"><span class="l">' + 'ABCD'[i] + '</span><span>' + o + '</span></button>'; }).join('') + '</div>' +
-        '<div class="fb" id="fb9" role="status"></div><button type="button" class="btn primary" id="sub" style="margin-top:12px" disabled>Check answer</button>';
+        '<div class="opts' + (it.fig ? ' two-col' : '') + '" data-cue="choose an answer" data-cue-label="Tap an answer" data-cue-pos="side" role="radiogroup" aria-labelledby="qq" style="margin-top:10px">' + it.o.map(function (o, i) { return '<button type="button" class="opt" role="radio" aria-checked="false" data-i="' + i + '"><span class="l">' + 'ABCD'[i] + '</span><span>' + o + '</span></button>'; }).join('') + '</div>' +
+        '<div class="qfoot"><button type="button" class="btn primary" id="sub" data-cue-pos="side" disabled>Check answer</button><div class="fb" id="fb9" role="status"></div></div>';
       var opts = qa(box, '.opt'), sub = q(box, '#sub');
       opts.forEach(function (b) { b.addEventListener('click', function () { if (sub.dataset.st) return; sel = +b.dataset.i; opts.forEach(function (x) { x.setAttribute('aria-checked', x === b); }); sub.disabled = false; ctx.hint('Select Check answer.'); }); });
       sub.addEventListener('click', function () {
@@ -711,10 +714,9 @@
       var pct = Math.round(right / QZ.length * 100), pass = pct >= 80;
       ctx.store.quiz = { pct: pct, pass: pass }; ctx.save();
       try { SCORM.score(pct, pass); } catch (e) {}
-      box.innerHTML = '<p class="kicker">Your score</p><p class="score">' + pct + '%</p><p class="lead">' + right + ' of ' + QZ.length + ' correct. ' + (pass ? 'You passed, and your score has been saved.' : 'You need 80% to pass. Review the feedback and try again.') + '</p><button type="button" class="btn ' + (pass ? 'ghost' : 'primary') + '" id="re" style="margin-top:12px">Retake</button>';
+      box.innerHTML = '<p class="kicker">Your score</p><p class="score">' + pct + '%</p><p class="lead">' + right + ' of ' + QZ.length + ' correct. ' + (pass ? 'You passed, and your score has been saved.' : 'You need 80% to pass. Review the feedback and try again.') + '</p><button type="button" class="btn ' + (pass ? 'ghost' : 'primary') + '" id="re" data-cue-pos="side" style="margin-top:12px">Retake</button>';
       q(box, '#re').addEventListener('click', function () { idx = 0; right = 0; show(); });
-      ctx.say(pass ? 's9p' : 's9f');
-      if (pass) ctx.done(); else ctx.hint('Select Retake.');
+      ctx.say(pass ? 's9p' : 's9f').then(function () { if (!ctx.is()) return; if (pass) ctx.done(); else ctx.hint('Select Retake.'); });
     }
     if (ctx.store.quiz && ctx.store.quiz.pass) { right = Math.round(ctx.store.quiz.pct / 100 * QZ.length); end(); }
     else { intro(); ctx.say('s9'); }
@@ -730,8 +732,8 @@
       '<path d="M80 230 C80 330 150 380 240 380" stroke="' + COL.cold + '" stroke-width="8" fill="none"/><path d="M240 380 C330 380 400 330 400 230" stroke="' + COL.cool + '" stroke-width="8" fill="none"/>' +
       '<text x="240" y="205" text-anchor="middle" fill="' + COL.hot + '" font-weight="700" font-size="14">High-pressure side (top)</text><text x="240" y="255" text-anchor="middle" fill="' + COL.cold + '" font-weight="700" font-size="14">Low-pressure side (bottom)</text>' +
       pos.map(function (p, i) { return '<g class="slot" data-s="' + i + '" aria-label="Empty label slot ' + (i + 1) + '"><rect x="' + (p[0] - 72) + '" y="' + (p[1] - 18) + '" width="144" height="36" rx="18"/><text x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle" fill="#64748b" font-size="13">Slot ' + (i + 1) + '</text></g>'; }).join('') +
-      '</svg></div><div class="card"><div id="warm"><h3>Label the cycle</h3><p class="note" style="margin:4px 0 10px">The red side leaves the compressor.</p><div class="labels" data-cue="label" data-cue-label="Tap a label">' + L.map(function (l, i) { return '<button type="button" data-l="' + i + '" aria-pressed="false">' + l + '</button>'; }).join('') + '</div><div class="fb" id="fb10" role="status"></div></div>' +
-      '<div id="after" hidden style="margin-top:14px;display:grid;gap:12px"><div style="display:flex;gap:14px;align-items:center"><svg class="badge" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="#f8fafc" stroke="#1d4ed8" stroke-width="6"/><path d="M70 30a40 40 0 1 1-1 0" stroke="' + COL.hot + '" stroke-width="8" fill="none" stroke-dasharray="125 300"/><path d="M70 110a40 40 0 0 1 0-80" stroke="' + COL.cold + '" stroke-width="8" fill="none"/><text x="70" y="78" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">M1</text></svg><div><b>Refrigeration Cycle badge</b><p class="note">Earned for completing Module 1.</p></div></div>' +
+      '</svg></div><div class="card"><div id="warm"><h3>Label the cycle</h3><p class="note" style="margin:4px 0 10px">The red side leaves the compressor.</p><div class="labels" data-cue="label" data-cue-label="Tap a label" data-cue-pos="below">' + L.map(function (l, i) { return '<button type="button" data-l="' + i + '" aria-pressed="false">' + l + '</button>'; }).join('') + '</div><div class="fb" id="fb10" role="status"></div></div>' +
+      '<div id="after" class="after" hidden><div style="display:flex;gap:14px;align-items:center"><svg class="badge" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="#f8fafc" stroke="#1d4ed8" stroke-width="6"/><path d="M70 30a40 40 0 1 1-1 0" stroke="' + COL.hot + '" stroke-width="8" fill="none" stroke-dasharray="125 300"/><path d="M70 110a40 40 0 0 1 0-80" stroke="' + COL.cold + '" stroke-width="8" fill="none"/><text x="70" y="78" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">M1</text></svg><div><b>Refrigeration Cycle badge</b><p class="note">Earned for completing Module 1.</p></div></div>' +
       '<div><h3>Assignment: Refrigeration Cycle Diagram</h3><p class="note">Draw and label the loop yourself. Your trainer scores it on five criteria:</p><ol class="rubric"><li>All four components, correctly placed</li><li>Direction of flow</li><li>High- and low-pressure sides marked</li><li>Refrigerant state at each point</li><li>Neat, readable labels</li></ol></div>' +
       '<p class="note"><b>Coming up in Month 4:</b> prove these skills on real equipment with your trainer.</p></div></div></div></div>');
     ctx.el.appendChild(el);
@@ -743,7 +745,7 @@
       if (pick !== s) { fb.className = 'fb show no'; fb.textContent = 'Not there. Follow the colours: red leaves the compressor, blue returns to it.'; return; }
       g.classList.add('ok'); q(g, 'text').textContent = L[s]; q(g, 'text').setAttribute('fill', '#0f172a'); g.setAttribute('aria-label', L[s]);
       var b = q(el, '[data-l="' + s + '"]'); b.classList.add('used'); b.classList.remove('sel'); b.disabled = true; pick = -1; placed++; fb.className = 'fb'; if (placed < 4) ctx.hint('Pick the next label.');
-      if (placed === 4) { q(el, '#warm').hidden = true; q(el, '#after').hidden = false; fb.className = 'fb show ok'; fb.textContent = 'All four in place.'; ctx.say('s10'); ctx.done(); ctx.hint('Select Finish to complete the module.'); }
+      if (placed === 4) { q(el, '#warm').hidden = true; q(el, '#after').hidden = false; fb.className = 'fb show ok'; fb.textContent = 'All four in place.'; ctx.hint('Listen to Carlos.'); ctx.say('s10').then(function () { if (ctx.is()) ctx.done('Select Finish to complete the module.'); }); }
     }); });
     ctx.hint('Pick a label.');
   } });
